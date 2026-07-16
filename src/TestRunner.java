@@ -26,16 +26,25 @@ public class TestRunner {
         check("null -> throws IllegalArgumentException", threw);
 
         // TODO: R2 - boundary ความยาว (เช่น 7, 8, 20, 21)
+        check("password_len < 8", PasswordValidator.validate("abcdfgh") == false);
+        check("password_len = 8", PasswordValidator.validate("abcdefgh") == true);
+        check("password_len > 20", PasswordValidator.validate("abcdefghijfklmnopqrstu") == false);
+        check("password_len = 20", PasswordValidator.validate("abcdefghijklmnopqrst") == true);
 
         // TODO: R3 - ไม่มีตัวพิมพ์ใหญ่ -> false
+        check("no uppercase", PasswordValidator.validate("abcdefghi") == false);
 
         // TODO: R4 - ไม่มีตัวพิมพ์เล็ก -> false
+        check("no lowercase", PasswordValidator.validate("ABCDEFGHI") == false);
 
         // TODO: R5 - ไม่มีตัวเลข -> false
+        check("no digit", PasswordValidator.validate("abcdefgh123") == false);
 
         // TODO: R6 - มีช่องว่าง -> false
+        check("space", PasswordValidator.validate("abcdefgh ") == false);
 
-        // TODO: boundary อื่นๆ ที่คุณคิดว่าจำเป็น
+        // TODO: boundary อื่นๆ ที่คุณคิดว่าจำเป็น        
+
 
         System.out.println("==================================");
         System.out.printf("PASS %d / FAIL %d%n", pass, fail);
